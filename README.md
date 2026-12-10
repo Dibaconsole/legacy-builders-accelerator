@@ -108,5 +108,6 @@ rise, natural ease-out, ~0.45 s); overlays use short pop-in/out; no bounce or ag
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` | metadata base URL |
 | `NEXT_PUBLIC_DEFAULT_LOCALE` | `en` | fallback when Accept-Language is neither en nor fr |
-| `NEXT_PUBLIC_DEMO_MODE` | `true` | show the demo toolbar (must match `DEMO_MODE` in the backend `.env`) |
+| `NEXT_PUBLIC_DEMO_MODE` | `true` | enable demo features (demo accounts, sent emails) (must match `DEMO_MODE` in the backend `.env`) |
+| `NEXT_PUBLIC_DEMO_BAR` | `false` | show the gold demo bar above the header (view as, export / import, reset) |
 | `BACKEND_URL` | `http://127.0.0.1:8000` | Laravel API, used by the Next.js server rewrites |
