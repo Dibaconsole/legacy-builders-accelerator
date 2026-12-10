@@ -7,6 +7,7 @@ export { Calendar, parseISODate, toISODate, type CalendarProps } from "./Calenda
 export { Card, CardTitle, StatCard, type CardProps, type StatCardProps } from "./Card";
 export { Checkbox, type CheckboxProps } from "./Checkbox";
 export { DatePicker, type DatePickerProps } from "./DatePicker";
+export { DragScroller, type DragScrollerProps } from "./DragScroller";
 export { DropdownMenu, type DropdownMenuProps, type MenuItem } from "./DropdownMenu";
 export { EmptyState } from "./EmptyState";
 export { Field, FieldError, Label, controlClass, type FieldProps } from "./Field";

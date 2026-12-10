@@ -87,7 +87,77 @@
   }
 }
 
+/* Card / tile hover: slight rise, soft shadow, gold border */
+@utility lift {
+  transition:
+    transform 0.35s var(--ease-out-soft),
+    box-shadow 0.35s var(--ease-out-soft),
+    border-color 0.35s;
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -18px rgba(18, 53, 39, 0.35);
+    border-color: var(--color-gold-200);
+  }
+}
+
+/* Link whose trailing ↗ nudges on hover: <a class="arrow-link">… <span class="arrow">↗</span></a> */
+@utility arrow-link {
+  & .arrow {
+    display: inline-block;
+    transition: transform 0.3s var(--ease-out-soft);
+  }
+  &:hover .arrow {
+    transform: translate(3px, -3px);
+  }
+}
+
+/* Light sweep across primary call-to-action buttons on hover */
+@utility shine {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.9s var(--ease-out-soft);
+  }
+  &:hover::after {
+    transform: translateX(120%);
+  }
+}
+
+/* "Drag →" cue next to horizontal carousels */
+@utility drag-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-gold-700);
+  & .dot {
+    animation: lb-nudge 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes lb-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(8px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .lift:hover {
+    transform: none;
+  }
   * {
     transition: none !important;
     animation: none !important;

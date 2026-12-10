@@ -1,5 +1,7 @@
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
+import { Photo } from "@/components/shared/Photo";
 import { Card, Container, EmptyState, PageHeader, SectionTitle } from "@/components/ui";
+import { images } from "@/data/images";
 import { getPageI18n, titled, type PageProps } from "@/i18n/server";
 
 export const generateMetadata = titled((t) => t.about.title);
@@ -11,6 +13,15 @@ export default async function AboutPage({ params }: PageProps) {
     <Container className="py-14">
       <Reveal>
         <PageHeader title={a.title} lead={a.lead} eyebrow={t.meta.tagline} />
+      </Reveal>
+      <Reveal delay={0.1}>
+        <Photo
+          src={images.communityTable}
+          alt={t.home.images.community}
+          preload
+          className="mb-10 aspect-[21/9] w-full rounded-2xl"
+          sizes="(min-width: 1152px) 1152px, 100vw"
+        />
       </Reveal>
       <Stagger delay={0.1} className="grid gap-5 md:grid-cols-2">
         {[
