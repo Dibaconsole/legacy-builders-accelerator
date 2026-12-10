@@ -31,7 +31,7 @@ export function DemoToolbar() {
   const fileRef = useRef<HTMLInputElement>(null);
   const [confirmReset, setConfirmReset] = useState(false);
 
-  if (!env.demoMode) return null;
+  if (!env.demoMode || !env.demoBar) return null;
 
   const options = [
     { value: "", label: fr ? "Visiteur (non connecté)" : "Visitor (signed out)" },

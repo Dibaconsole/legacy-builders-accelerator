@@ -9,4 +9,6 @@ export const env = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   defaultLocale: process.env.NEXT_PUBLIC_DEFAULT_LOCALE === "fr" ? "fr" : "en",
   demoMode: bool(process.env.NEXT_PUBLIC_DEMO_MODE, true),
+  /** Gold demonstration bar above the header (view as, export / import, reset). Hidden by default. */
+  demoBar: bool(process.env.NEXT_PUBLIC_DEMO_BAR, false),
 } as const;

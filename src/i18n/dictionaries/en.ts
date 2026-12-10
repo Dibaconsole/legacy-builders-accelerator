@@ -141,7 +141,36 @@ export const en = {
     "mentorshipBody": "Each week features a masterclass led by an experienced entrepreneur, investor or operator, plus structured office hours with mentors matched to your industry and stage.",
     "capitalTitle": "Investment readiness",
     "capitalBody": "We prepare founders for the right capital (equity, debt, grants or revenue) through rigorous financial planning. Readiness never guarantees investment.",
-    "finalCta": "Ready to build beyond yourself?"
+    "finalCta": "Ready to build beyond yourself?",
+    "statsTitle": "The program in numbers",
+    "stats": [
+      [
+        "16",
+        "weeks of guided execution"
+      ],
+      [
+        "49",
+        "evidence-based deliverables"
+      ],
+      [
+        "4",
+        "formal milestone reviews"
+      ],
+      [
+        "2",
+        "languages: English and French"
+      ]
+    ],
+    "sprintsTitle": "Sixteen sprints. One evidence-based journey.",
+    "sprintsLead": "Every week ends with documented progress, not just attendance.",
+    "drag": "Drag",
+    "dragHint": "Drag or swipe to explore the sprints",
+    "images": {
+      "hero": "Four entrepreneurs laying a brick path together at sunset",
+      "founders": "Portraits of entrepreneurs in modern African workspaces",
+      "mentorship": "A mentor and a founder laughing together over coffee",
+      "community": "A diverse team of founders collaborating around a table"
+    }
   },
   "about": {
     "title": "About Legacy Builders Accelerator",

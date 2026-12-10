@@ -143,7 +143,36 @@ export const fr: Dictionary = {
     "mentorshipBody": "Chaque semaine propose une masterclass animée par un entrepreneur, investisseur ou dirigeant expérimenté, ainsi que des permanences structurées avec des mentors adaptés à votre secteur et à votre stade.",
     "capitalTitle": "Préparation à l'investissement",
     "capitalBody": "Nous préparons les fondateurs au bon financement (fonds propres, dette, subventions ou revenus) grâce à une planification financière rigoureuse. La préparation ne garantit jamais un investissement.",
-    "finalCta": "Prêt à bâtir au-delà de vous-même ?"
+    "finalCta": "Prêt à bâtir au-delà de vous-même ?",
+    "statsTitle": "Le programme en chiffres",
+    "stats": [
+      [
+        "16",
+        "semaines d'exécution accompagnée"
+      ],
+      [
+        "49",
+        "livrables fondés sur des preuves"
+      ],
+      [
+        "4",
+        "revues d'étape formelles"
+      ],
+      [
+        "2",
+        "langues : anglais et français"
+      ]
+    ],
+    "sprintsTitle": "Seize sprints. Un parcours fondé sur les preuves.",
+    "sprintsLead": "Chaque semaine se conclut par des progrès documentés, pas seulement par la présence.",
+    "drag": "Glisser",
+    "dragHint": "Faites glisser pour découvrir les sprints",
+    "images": {
+      "hero": "Quatre entrepreneurs posant ensemble un chemin de briques au coucher du soleil",
+      "founders": "Portraits d'entrepreneurs dans des espaces de travail africains modernes",
+      "mentorship": "Un mentor et une fondatrice riant ensemble autour d'un café",
+      "community": "Une équipe diverse de fondateurs collaborant autour d'une table"
+    }
   },
   "about": {
     "title": "À propos de Legacy Builders Accelerator",

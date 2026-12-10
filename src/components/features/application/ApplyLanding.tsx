@@ -1,8 +1,10 @@
 "use client";
 
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
+import { Photo } from "@/components/shared/Photo";
 import { Alert, Button, ButtonLink, Card, NumberedList, PageHeader, Skeleton } from "@/components/ui";
 import { routes } from "@/config/routes";
+import { images } from "@/data/images";
 import { useI18n } from "@/hooks/useI18n";
 import { useNavigate } from "@/hooks/useNavigate";
 import { useSession } from "@/hooks/useSession";
@@ -46,6 +48,16 @@ export function ApplyLanding() {
     <>
       <Reveal>
         <PageHeader title={t.apply.landingTitle} lead={t.apply.landingLead} eyebrow={t.nav.apply} />
+      </Reveal>
+      <Reveal delay={0.1}>
+        <Photo
+          src={images.buildingTogether}
+          alt={t.home.images.hero}
+          position="30% 50%"
+          preload
+          className="mb-8 aspect-[21/9] w-full rounded-2xl"
+          sizes="(min-width: 896px) 896px, 100vw"
+        />
       </Reveal>
       {open.length === 0 ? (
         <Alert>{t.apply.noCohort}</Alert>
