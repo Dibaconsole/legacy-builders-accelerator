@@ -42,8 +42,8 @@ export function CohortsManager() {
   const defaults: CohortForm = { name: "", status: "PLANNING", country: "CM", language: locale, capacity: "", deadline: "", start: "", end: "" };
   const { register, control, handleSubmit, reset, formState } = useForm<CohortForm>({ resolver: zodResolver(schema), defaultValues: defaults });
 
-  const onSubmit = (data: CohortForm) => {
-    dispatch(createCohort({ ...data, capacity: data.capacity ? Number(data.capacity) : null }));
+  const onSubmit = async (data: CohortForm) => {
+    if (!(await dispatch(createCohort({ ...data, capacity: data.capacity ? Number(data.capacity) : null })))) return;
     toast(t.common.saved, { kind: "success" });
     reset(defaults);
   };

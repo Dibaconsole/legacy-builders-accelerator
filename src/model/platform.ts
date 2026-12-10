@@ -13,7 +13,7 @@ export interface User {
   tz: string;
   verified: boolean;
   demo: boolean;
-  /** Demo-only plain password for accounts created in the browser. */
+  /** Plain password: only in snapshots written by the standalone prototype (import). */
   pw?: string;
 }
 
@@ -95,6 +95,8 @@ export interface OutboxMail {
   body: string;
   at: string;
   verifyFor?: string;
+  /** Link carried by the email (verification, password reset…), shown to its recipient. */
+  actionUrl?: string;
 }
 
 export type InquiryType = "CONTACT" | "PARTNERSHIP" | "INVESTOR";

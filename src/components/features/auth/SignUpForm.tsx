@@ -38,9 +38,9 @@ export function SignUpForm() {
   } = useForm<SignUpValues>({ resolver: zodResolver(schema), defaultValues: { terms: false as unknown as true } });
   const required = t.apply.fieldErrors.required;
 
-  const onSubmit = handleSubmit((values) => {
-    const result = dispatch(signUp({ ...values, locale }));
-    if (!result.ok) return setError(t.auth[result.error]);
+  const onSubmit = handleSubmit(async (values) => {
+    const result = await dispatch(signUp({ ...values, locale }));
+    if (!result.ok) return setError(result.error === "invalid" ? t.common.error : t.auth[result.error]);
     navigate(routes.apply);
   });
 

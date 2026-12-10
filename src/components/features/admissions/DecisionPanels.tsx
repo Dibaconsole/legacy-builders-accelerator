@@ -31,8 +31,8 @@ export function TransitionPanel({ app, onError }: PanelProps) {
   );
   if (!targets.length) return null;
 
-  const move = (to: ApplicationStatus) => {
-    const result = dispatch(transitionApplication(app.id, to, note));
+  const move = async (to: ApplicationStatus) => {
+    const result = await dispatch(transitionApplication(app.id, to, note));
     if (!result.ok) {
       onError(result.error === "needs_reviews" ? fmt(t.admin.decisionRules, { n: minReviews }) : t.common.noPermission);
       return;
@@ -84,11 +84,10 @@ export function ReviewsPanel({ app }: { app: Application }) {
       !app.reviews.some((r) => r.reviewerId === u.id),
   );
 
-  const onAssign = (e: FormEvent) => {
+  const onAssign = async (e: FormEvent) => {
     e.preventDefault();
     if (!reviewerId) return;
-    dispatch(assignReviewer(app.id, reviewerId));
-    setReviewerId("");
+    if (await dispatch(assignReviewer(app.id, reviewerId))) setReviewerId("");
   };
 
   return (
@@ -150,9 +149,9 @@ export function ReviewForm({ app, onError }: PanelProps) {
   const [conflict, setConflict] = useState(false);
   const scoreOptions = [1, 2, 3, 4, 5].map((n) => ({ value: String(n), label: String(n) }));
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    const result = dispatch(
+    const result = await dispatch(
       submitAdmissionReview(app.id, {
         scores: Object.fromEntries(Object.entries(scores).map(([k, v]) => [k, Number(v)])),
         recommendation: rec,

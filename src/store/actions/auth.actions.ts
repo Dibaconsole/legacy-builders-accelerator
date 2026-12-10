@@ -1,84 +1,81 @@
-import { siteConfig } from "@/config/site";
 import type { Locale } from "@/i18n/config";
-import { createId, nowIso } from "@/lib/utils";
+import { ApiError, reportApiError } from "@/lib/api";
 import type { User } from "@/model/platform";
-import { mailQueued } from "../features/communicationsSlice";
-import { currentUserChanged, emailVerified, userAdded } from "../features/usersSlice";
-import type { AppThunk } from "../store";
-import { audit, type ActionResult } from "./shared";
+import type { AppThunk, RootState } from "../store";
+import { attempt, errorCode, request, type ActionResult } from "./shared";
 
 export const PASSWORD_RULE = (pw: string) => pw.length >= 10 && /[A-Za-z]/.test(pw) && /\d/.test(pw);
 
+const signedIn = (s: RootState) => s.users.list.find((u) => u.id === s.users.current) ?? null;
+
+export type SignInError = "invalid" | "throttled";
+
 /** Returns the signed-in user, or an error code. */
 export const signIn =
-  (email: string, password: string): AppThunk<{ ok: true; user: User } | { ok: false; error: "invalid" }> =>
-  (dispatch, getState) => {
-    const user = getState().users.list.find((u) => u.email === email.trim().toLowerCase());
-    const valid = user && (user.demo ? password === siteConfig.demoPassword : password === user.pw);
-    if (!user || !valid) return { ok: false, error: "invalid" };
-    dispatch(currentUserChanged(user.id));
-    dispatch(audit("auth.signin", user.email));
-    return { ok: true, user };
+  (email: string, password: string): AppThunk<Promise<{ ok: true; user: User } | { ok: false; error: SignInError }>> =>
+  async (dispatch, getState) => {
+    try {
+      await request(dispatch, "POST", "/auth/login", { email, password, remember: true });
+      const user = signedIn(getState());
+      return user ? { ok: true, user } : { ok: false, error: "invalid" };
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 429) return { ok: false, error: "throttled" };
+      if (error instanceof ApiError && (error.status === 401 || error.status === 422)) return { ok: false, error: "invalid" };
+      reportApiError(error);
+      return { ok: false, error: "invalid" };
+    }
   };
 
-/** Switch identity from the demo toolbar or the demo accounts list. */
+/** Demo only: sign in as a seeded account (null signs out). */
 export const viewAs =
-  (userId: string | null): AppThunk<User | null> =>
-  (dispatch, getState) => {
-    dispatch(currentUserChanged(userId || null));
-    return getState().users.list.find((u) => u.id === userId) ?? null;
+  (userId: string | null): AppThunk<Promise<User | null>> =>
+  async (dispatch, getState) => {
+    const ok = await attempt(dispatch, "POST", "/demo/view-as", { userId: userId || null });
+    return ok ? signedIn(getState()) : null;
   };
 
-export const signOut = (): AppThunk => (dispatch) => {
-  dispatch(currentUserChanged(null));
-};
+export const signOut = (): AppThunk<Promise<boolean>> => (dispatch) => attempt(dispatch, "POST", "/auth/logout");
 
-export const sendVerificationEmail =
-  (user: User): AppThunk =>
-  (dispatch) => {
-    const fr = user.locale === "fr";
-    dispatch(
-      mailQueued({
-        to: user.email,
-        subject: fr ? "Vérifiez votre e-mail Legacy Builders" : "Verify your Legacy Builders email",
-        body: fr
-          ? "Bienvenue chez Legacy Builders Accelerator. Cliquez ci-dessous pour vérifier votre adresse e-mail."
-          : "Welcome to Legacy Builders Accelerator. Click below to verify your email address.",
-        at: nowIso(),
-        verifyFor: user.id,
-      }),
-    );
-  };
+export const resendVerificationEmail = (): AppThunk<Promise<boolean>> => (dispatch) => attempt(dispatch, "POST", "/auth/email/resend");
 
 export const signUp =
   (input: { firstName: string; lastName: string; email: string; password: string; locale: Locale }): AppThunk<
-    ActionResult<"passwordRules" | "emailTaken">
+    Promise<ActionResult<"passwordRules" | "emailTaken" | "invalid">>
   > =>
-  (dispatch, getState) => {
-    const email = input.email.trim().toLowerCase();
+  async (dispatch) => {
     if (!PASSWORD_RULE(input.password)) return { ok: false, error: "passwordRules" };
-    if (getState().users.list.some((u) => u.email === email)) return { ok: false, error: "emailTaken" };
-    const user: User = {
-      id: createId(),
-      first: input.firstName.trim(),
-      last: input.lastName.trim(),
-      email,
-      roles: ["applicant"],
-      locale: input.locale,
-      tz: "Africa/Douala",
-      verified: false,
-      demo: false,
-      pw: input.password,
-    };
-    dispatch(userAdded(user));
-    dispatch(currentUserChanged(user.id));
-    dispatch(sendVerificationEmail(user));
-    dispatch(audit("user.signup", email));
-    return { ok: true };
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    try {
+      await request(dispatch, "POST", "/auth/register", { ...input, tz });
+      return { ok: true };
+    } catch (error) {
+      const code = errorCode(error);
+      if (code === "emailTaken") return { ok: false, error: "emailTaken" };
+      if (error instanceof ApiError && JSON.stringify(error.body.errors ?? {}).includes("password")) return { ok: false, error: "passwordRules" };
+      return { ok: false, error: "invalid" };
+    }
   };
 
-export const verifyEmail =
-  (userId: string): AppThunk =>
-  (dispatch) => {
-    dispatch(emailVerified(userId));
+export const requestPasswordReset =
+  (email: string): AppThunk<Promise<boolean>> =>
+  (dispatch) =>
+    attempt(dispatch, "POST", "/auth/forgot-password", { email });
+
+export const resetPassword =
+  (input: { token: string; email: string; password: string }): AppThunk<Promise<ActionResult<"invalidToken" | "passwordRules">>> =>
+  async (dispatch) => {
+    if (!PASSWORD_RULE(input.password)) return { ok: false, error: "passwordRules" };
+    try {
+      await request(dispatch, "POST", "/auth/reset-password", input);
+      return { ok: true };
+    } catch (error) {
+      const code = errorCode(error);
+      return { ok: false, error: code === "validation" ? "passwordRules" : "invalidToken" };
+    }
   };
+
+/** Name, language or timezone of the signed-in user. */
+export const updateProfile =
+  (changes: { first?: string; last?: string; locale?: Locale; tz?: string }): AppThunk<Promise<boolean>> =>
+  (dispatch) =>
+    attempt(dispatch, "PATCH", "/me", changes);

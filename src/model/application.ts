@@ -71,6 +71,8 @@ export interface ApplicationDocument {
   url?: string;
   name?: string;
   size?: number;
+  /** Authenticated download of an uploaded file. */
+  downloadUrl?: string;
 }
 
 export interface StatusEvent {

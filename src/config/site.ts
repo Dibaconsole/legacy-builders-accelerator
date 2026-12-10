@@ -1,8 +1,6 @@
 export const siteConfig = {
   name: "Legacy Builders Accelerator",
   logo: "/images/logo.webp",
-  /** localStorage key used to persist the demo platform between visits. */
-  storageKey: "lba-demo-state-v1",
   /** Password shared by every seeded demo account. */
   demoPassword: "DemoFounder2026",
   timezones: [

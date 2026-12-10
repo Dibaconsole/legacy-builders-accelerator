@@ -37,11 +37,11 @@ export function DeliverableCard({ deliverable, submission, status, defaultOpen, 
   };
   const lastFeedback = [...(submission?.reviews ?? [])].reverse().find((r) => r.feedback && r.decision !== "UNDER_REVIEW");
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const submitter = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
     const intent = submitter?.value === "submit" ? "submit" : "draft";
-    const result = dispatch(saveSubmission(deliverable.code, { content, links, intent }));
+    const result = await dispatch(saveSubmission(deliverable.code, { content, links, intent }));
     if (result) {
       onResult({ ...result, code: deliverable.code });
       requestAnimationFrame(() => document.getElementById(deliverable.code)?.scrollIntoView({ block: "start", behavior: "smooth" }));

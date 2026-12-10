@@ -41,8 +41,8 @@ export function SignOutButton({ variant = "secondary", size = "md", block, class
       <ConfirmDialog
         open={confirming}
         onClose={() => setConfirming(false)}
-        onConfirm={() => {
-          dispatch(signOut());
+        onConfirm={async () => {
+          await dispatch(signOut());
           navigate(routes.home);
         }}
         title={t.nav.signOutConfirmTitle}

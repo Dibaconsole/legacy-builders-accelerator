@@ -1,0 +1,34 @@
+{
+  "steps": [
+    "verify_email",
+    "profile",
+    "company",
+    "agreement",
+    "conduct",
+    "preferences",
+    "goals",
+    "baseline",
+    "cofounders",
+    "orientation"
+  ],
+  "required": [
+    "verify_email",
+    "profile",
+    "company",
+    "agreement",
+    "conduct",
+    "preferences",
+    "goals",
+    "baseline",
+    "orientation"
+  ],
+  "selfService": [
+    "profile",
+    "company",
+    "preferences",
+    "goals",
+    "baseline",
+    "cofounders",
+    "orientation"
+  ]
+}

@@ -1,24 +1,27 @@
-import { combineReducers, configureStore, createAction, createSlice, type ThunkAction, type UnknownAction } from "@reduxjs/toolkit";
-import { createSeed } from "@/data/seed";
-import type { PlatformSnapshot } from "@/model/platform";
+import { combineReducers, configureStore, createAction, createSlice, type PayloadAction, type ThunkAction, type UnknownAction } from "@reduxjs/toolkit";
+import { buildSprints } from "@/data/seed";
+import type { PlatformSnapshot, User } from "@/model/platform";
 import applicationsReducer from "./features/applicationsSlice";
 import communicationsReducer from "./features/communicationsSlice";
 import programReducer from "./features/programSlice";
 import usersReducer from "./features/usersSlice";
 
-/** Client-only flags (never exported in snapshots). */
+/** Client-only flags: first state load done, demo accounts offered on the sign-in page. */
 const metaSlice = createSlice({
   name: "meta",
-  initialState: { hydrated: false },
+  initialState: { hydrated: false, demoAccounts: [] as User[] },
   reducers: {
     hydrated: (state) => {
       state.hydrated = true;
     },
+    demoAccountsLoaded: (state, action: PayloadAction<User[]>) => {
+      state.demoAccounts = action.payload;
+    },
   },
 });
-export const { hydrated } = metaSlice.actions;
+export const { hydrated, demoAccountsLoaded } = metaSlice.actions;
 
-/** Replace the whole platform (reset, import, restore from storage). */
+/** Replace the whole platform with the state returned by the API. */
 export const snapshotReplaced = createAction<PlatformSnapshot>("platform/snapshotReplaced");
 
 const combined = combineReducers({
@@ -30,8 +33,9 @@ const combined = combineReducers({
 });
 
 type CombinedState = ReturnType<typeof combined>;
+type Meta = CombinedState["meta"];
 
-export function fromSnapshot(s: PlatformSnapshot, meta = { hydrated: false }): CombinedState {
+export function fromSnapshot(s: PlatformSnapshot, meta: Meta = { hydrated: false, demoAccounts: [] }): CombinedState {
   return {
     users: { list: s.users, current: s.current },
     applications: s.apps,
@@ -41,39 +45,30 @@ export function fromSnapshot(s: PlatformSnapshot, meta = { hydrated: false }): C
   };
 }
 
-export function toSnapshot(state: CombinedState): PlatformSnapshot {
-  return {
-    users: state.users.list,
-    apps: state.applications,
-    cohorts: state.program.cohorts,
-    enrollments: state.program.enrollments,
-    sprints: state.program.sprints,
-    notes: state.communications.notes,
-    mails: state.communications.mails,
-    inquiries: state.communications.inquiries,
-    audit: state.communications.audit,
-    current: state.users.current,
-    minReviews: state.program.minReviews,
-  };
-}
-
-/** Minimal shape check for imported / stored snapshots. */
-export const isSnapshot = (value: unknown): value is PlatformSnapshot =>
-  !!value &&
-  typeof value === "object" &&
-  Array.isArray((value as PlatformSnapshot).users) &&
-  Array.isArray((value as PlatformSnapshot).apps) &&
-  Array.isArray((value as PlatformSnapshot).sprints);
+/** Before the first API answer: no data except the curriculum baseline (public pages render it). */
+const emptySnapshot = (): PlatformSnapshot => ({
+  users: [],
+  apps: [],
+  cohorts: [],
+  enrollments: [],
+  sprints: buildSprints(),
+  notes: [],
+  mails: [],
+  inquiries: [],
+  audit: [],
+  current: null,
+  minReviews: 1,
+});
 
 const rootReducer = (state: CombinedState | undefined, action: UnknownAction): CombinedState => {
-  if (snapshotReplaced.match(action)) return fromSnapshot(action.payload, state?.meta ?? { hydrated: true });
+  if (snapshotReplaced.match(action)) return fromSnapshot(action.payload, state?.meta);
   return combined(state, action);
 };
 
 export const makeStore = () =>
   configureStore({
     reducer: rootReducer,
-    preloadedState: fromSnapshot(createSeed()),
+    preloadedState: fromSnapshot(emptySnapshot()),
   });
 
 export type AppStore = ReturnType<typeof makeStore>;

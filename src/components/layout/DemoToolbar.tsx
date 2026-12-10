@@ -9,7 +9,7 @@ import { homePathFor } from "@/services/permission.service";
 import { viewAs } from "@/store/actions/auth.actions";
 import { exportDemo, importDemo, resetDemo } from "@/store/actions/demo.actions";
 import { useAppDispatch, useAppSelector, useAppStore } from "@/store/hooks";
-import { selectApplications, selectCurrentUserId, selectUsers } from "@/store/selectors";
+import { selectApplications, selectCurrentUserId, selectDemoAccounts, selectUsers } from "@/store/selectors";
 
 /**
  * Gold demonstration bar: fictional-data notice, "View as" identity switcher,
@@ -22,7 +22,10 @@ export function DemoToolbar() {
   const store = useAppStore();
   const navigate = useNavigate();
   const toast = useToast();
-  const users = useAppSelector(selectUsers);
+  const signedInUsers = useAppSelector(selectUsers);
+  const demoAccounts = useAppSelector(selectDemoAccounts);
+  // Visitors only receive the demo accounts list; staff also see every user.
+  const users = demoAccounts.length ? demoAccounts : signedInUsers;
   const apps = useAppSelector(selectApplications);
   const current = useAppSelector(selectCurrentUserId);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -40,13 +43,14 @@ export function DemoToolbar() {
     }),
   ];
 
-  const switchTo = (id: string) => {
-    const user = dispatch(viewAs(id || null));
+  const switchTo = async (id: string) => {
+    const user = await dispatch(viewAs(id || null));
     navigate(homePathFor(user, { apps: store.getState().applications }), { locale: user?.locale });
   };
 
-  const onExport = () => {
-    const data = dispatch(exportDemo());
+  const onExport = async () => {
+    const data = await dispatch(exportDemo());
+    if (!data) return;
     const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
     const a = document.createElement("a");
     a.href = url;
@@ -57,7 +61,7 @@ export function DemoToolbar() {
 
   const onImport = async (file: File | undefined) => {
     if (!file) return;
-    const ok = dispatch(importDemo(await file.text()));
+    const ok = await dispatch(importDemo(await file.text()));
     if (fileRef.current) fileRef.current.value = "";
     if (!ok) return toast(t.common.error, { kind: "error" });
     toast(fr ? "Données chargées" : "Demo data loaded", { kind: "success" });
@@ -98,16 +102,16 @@ export function DemoToolbar() {
       <ConfirmDialog
         open={confirmReset}
         onClose={() => setConfirmReset(false)}
-        onConfirm={() => {
-          dispatch(resetDemo());
+        onConfirm={async () => {
+          if (!(await dispatch(resetDemo()))) return;
           toast(fr ? "Données de démonstration réinitialisées" : "Demo data reset", { kind: "success" });
           navigate("");
         }}
         title={fr ? "Réinitialiser la démonstration ?" : "Reset the demonstration?"}
         description={
           fr
-            ? "Toutes les modifications faites dans ce navigateur seront remplacées par les données fictives d'origine."
-            : "Every change made in this browser will be replaced by the original fictional data."
+            ? "Toutes les données du serveur de démonstration seront remplacées par les données fictives d'origine."
+            : "Every record on the demo server will be replaced by the original fictional data."
         }
         confirmLabel={fr ? "Réinitialiser" : "Reset"}
         cancelLabel={t.common.cancel}

@@ -1,30 +1,35 @@
 "use client";
 
 import { Stagger, StaggerItem } from "@/components/motion";
-import { Alert, Button, Card, EmptyState, PageHeader, useToast } from "@/components/ui";
+import { Alert, Card, EmptyState, PageHeader } from "@/components/ui";
+import { buttonVariants } from "@/components/ui/Button";
+import { env } from "@/config/env";
 import { useI18n } from "@/hooks/useI18n";
 import { useSession } from "@/hooks/useSession";
-import { verifyEmail } from "@/store/actions/auth.actions";
-import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { useAppSelector } from "@/store/hooks";
 import { selectMails } from "@/store/selectors";
 
-/** Demo outbox: emails are displayed instead of being delivered (admins see all). */
+/**
+ * Copy of the emails sent by the platform (admins see all, others their own).
+ * In demo mode the action links (email verification, password reset) can be opened from here.
+ */
 export function EmailOutbox() {
   const { t, locale, date } = useI18n();
   const fr = locale === "fr";
-  const { user, can } = useSession();
-  const dispatch = useAppDispatch();
-  const toast = useToast();
-  const all = useAppSelector(selectMails);
+  const { user } = useSession();
+  const mails = useAppSelector(selectMails);
   if (!user) return null;
-  const mails = can("users:manage") ? all : all.filter((m) => m.to === user.email);
 
   return (
     <div className="max-w-3xl">
-      <PageHeader title={fr ? "Boîte d'envoi e-mail (démo)" : "Email outbox (demo)"} />
-      <Alert variant="warn">
-        {fr ? "Démonstration : les e-mails sont affichés ici au lieu d'être envoyés." : "Demo: emails are shown here instead of being delivered."}
-      </Alert>
+      <PageHeader title={fr ? "E-mails envoyés" : "Sent emails"} />
+      {env.demoMode && (
+        <Alert variant="warn">
+          {fr
+            ? "Démonstration : chaque e-mail envoyé par la plateforme est aussi affiché ici, avec ses liens."
+            : "Demo: every email sent by the platform is also shown here, with its links."}
+        </Alert>
+      )}
       <div className="mt-5">
         {mails.length === 0 ? (
           <EmptyState>{t.common.empty}</EmptyState>
@@ -38,16 +43,12 @@ export function EmailOutbox() {
                   </p>
                   <p className="font-semibold">{mail.subject}</p>
                   <p className="mt-2 whitespace-pre-wrap text-sm text-charcoal-700">{mail.body}</p>
-                  {mail.verifyFor && (
+                  {mail.actionUrl && (
                     <div className="mt-3">
-                      <Button
-                        onClick={() => {
-                          dispatch(verifyEmail(mail.verifyFor!));
-                          toast(t.auth.verifyOk, { kind: "success" });
-                        }}
-                      >
-                        {t.auth.verifyTitle}
-                      </Button>
+                      {/* Plain link: it targets the API (signed URL) or a full page, not a client-side route. */}
+                      <a href={mail.actionUrl} className={buttonVariants({})}>
+                        {mail.verifyFor ? t.auth.verifyTitle : t.common.open}
+                      </a>
                     </div>
                   )}
                 </Card>

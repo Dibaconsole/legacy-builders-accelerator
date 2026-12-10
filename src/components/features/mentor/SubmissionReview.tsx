@@ -46,8 +46,8 @@ export function SubmissionReview({ userId, code }: SubmissionReviewProps) {
     const own = userId === me;
     const canReview = AWAITING_REVIEW.includes(sub.status) && !own;
 
-    const decide = (decision: ReviewDecision) => {
-      const result = dispatch(reviewSubmission(userId, code, decision, feedback));
+    const decide = async (decision: ReviewDecision) => {
+      const result = await dispatch(reviewSubmission(userId, code, decision, feedback));
       if (!result.ok) {
         setError(result.reason === "self_approval" ? s.selfApproval : result.reason === "feedback_required" ? s.feedbackRequired : s.notReviewable);
         return;

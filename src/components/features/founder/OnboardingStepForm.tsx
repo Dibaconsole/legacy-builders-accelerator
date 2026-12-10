@@ -89,12 +89,12 @@ function StepForm({ step, initial, titles }: StepFormProps) {
   };
   const err = (key: string) => (missing.includes(key) ? t.apply.fieldErrors.required : undefined);
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const empty = required[step].filter((key) => !data[key]?.trim());
     if (empty.length) return setMissing(empty);
     const payload = Object.fromEntries(stepKeys[step].map((key) => [key, (data[key] ?? "").trim()]));
-    dispatch(completeOnboardingStep(step, payload));
+    if (!(await dispatch(completeOnboardingStep(step, payload)))) return;
     navigate(routes.dashboard, step === "preferences" && isLocale(data.lang) ? { locale: data.lang } : undefined);
   };
 

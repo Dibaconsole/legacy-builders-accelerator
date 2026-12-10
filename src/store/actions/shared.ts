@@ -1,24 +1,77 @@
-import type { Localized } from "@/model/common";
-import { nowIso, createId } from "@/lib/utils";
-import { auditLogged, mailQueued, notificationAdded } from "../features/communicationsSlice";
-import type { AppThunk } from "../store";
+import { api, ApiError, reportApiError } from "@/lib/api";
+import type { PlatformSnapshot } from "@/model/platform";
+import type { ThunkDispatch, UnknownAction } from "@reduxjs/toolkit";
+import { demoAccountsLoaded, hydrated, snapshotReplaced, type AppThunk, type RootState } from "../store";
 
-/** Record an action in the audit log (actor = signed-in user). */
-export const audit =
-  (action: string, entity: string): AppThunk =>
-  (dispatch, getState) => {
-    dispatch(auditLogged({ at: nowIso(), actor: getState().users.current, action, entity }));
-  };
-
-/** Send an in-app notification and a demo email in the recipient's language. */
-export const notify =
-  (userId: string, title: Localized, body: Localized, link?: string): AppThunk =>
-  (dispatch, getState) => {
-    const user = getState().users.list.find((u) => u.id === userId);
-    if (!user) return;
-    const at = nowIso();
-    dispatch(notificationAdded({ id: createId(), userId, title: title[user.locale], body: body[user.locale], link, at }));
-    dispatch(mailQueued({ to: user.email, subject: title[user.locale], body: body[user.locale], at }));
-  };
+type AppDispatch = ThunkDispatch<RootState, unknown, UnknownAction>;
 
 export type ActionResult<E extends string = string> = { ok: true } | { ok: false; error: E };
+
+/*
+ * Every API answer carries the refreshed state. Requests are numbered so a slow, older
+ * answer never overwrites the state of a newer one (e.g. overlapping autosaves).
+ */
+let sequence = 0;
+let applied = 0;
+
+function applyState(dispatch: AppDispatch, state: PlatformSnapshot | undefined, at: number) {
+  if (!state || at < applied) return;
+  applied = at;
+  dispatch(snapshotReplaced(state));
+}
+
+type Method = "POST" | "PUT" | "PATCH" | "DELETE" | "GET";
+
+/** Call the API and apply the returned state. Throws `ApiError`. */
+export async function request<T extends object = object>(
+  dispatch: AppDispatch,
+  method: Method,
+  path: string,
+  body?: unknown,
+): Promise<T & { state?: PlatformSnapshot }> {
+  const at = ++sequence;
+  try {
+    const res = await api<T & { state?: PlatformSnapshot }>(method, path, body);
+    applyState(dispatch, res?.state, at);
+    return res;
+  } catch (error) {
+    // Session expired or signed out elsewhere: resynchronise.
+    if (error instanceof ApiError && error.status === 401 && !path.startsWith("/auth/")) void dispatch(loadState());
+    throw error;
+  }
+}
+
+/** Fire-and-report: for actions whose failure only needs the generic error toast. */
+export async function attempt(dispatch: AppDispatch, method: Method, path: string, body?: unknown): Promise<boolean> {
+  try {
+    await request(dispatch, method, path, body);
+    return true;
+  } catch (error) {
+    reportApiError(error);
+    return false;
+  }
+}
+
+/** Domain error code of a failed request (or rethrow-and-report unexpected ones). */
+export function errorCode(error: unknown): string {
+  if (error instanceof ApiError && (error.status === 422 || error.status === 401 || error.status === 403 || error.status === 404))
+    return error.code;
+  reportApiError(error);
+  return "server";
+}
+
+/** Initial load (and resync): state visible to the current session. */
+export const loadState = (): AppThunk<Promise<boolean>> => async (dispatch) => {
+  const at = ++sequence;
+  try {
+    const res = await api<{ state: PlatformSnapshot; demo: { accounts: PlatformSnapshot["users"] } | null }>("GET", "/state");
+    applyState(dispatch, res.state, at);
+    dispatch(demoAccountsLoaded(res.demo?.accounts ?? []));
+    return true;
+  } catch (error) {
+    reportApiError(error);
+    return false;
+  } finally {
+    dispatch(hydrated());
+  }
+};
