@@ -5,18 +5,35 @@ prototype `legacy-builders-accelerator.html`. Architecture follows the conventio
 `diba-invoice-web` (App Router, `src/`, `@/*` alias, Redux Toolkit slices, `config/`, `model/`,
 `services`), with its own component library and design system.
 
-> Demonstration environment: every person, company and figure is fictional. Data lives in the
-> browser (Redux + `localStorage`) and can be exported / imported / reset from the gold demo bar.
+Data lives in a **Laravel 13 API**, a separate repository (`legacy-builders-accelerator-backend`,
+cloned next to this one): authentication, applications and admissions, onboarding, sprint
+submissions, mentor reviews, administration, notifications, emails and audit. Its README documents
+the API.
+
+> Demo mode (`DEMO_MODE=true` / `NEXT_PUBLIC_DEMO_MODE=true`): the database is seeded with fictional
+> people and companies; the gold bar offers "View as", export / import and reset (server-side).
 
 ## Getting started
 
+Requirements: Node 20+. Start the Laravel API first (see its README: `php artisan serve` on
+http://127.0.0.1:8000), then:
+
 ```bash
 npm install
-cp .env.example .env.local
-npm run dev        # http://localhost:3000 → redirects to /en or /fr
+cp .env.example .env.local   # BACKEND_URL = address of the Laravel API
+npm run dev                  # http://localhost:3000 → redirects to /en or /fr
+
 npm run build && npm start
 npm run lint && npm run typecheck
 ```
+
+The browser only talks to Next.js: `next.config.ts` rewrites `/api/*` and `/sanctum/*` to
+`BACKEND_URL`, so the Sanctum session cookie and XSRF token are same-origin (no CORS).
+
+After changing the application form, rubric, onboarding steps, curriculum, roles or seed in
+`src/`, run `npm run export:backend-data` (writes `resources/data/*.json` in the backend folder,
+`../legacy-builders-accelerator-backend` by default, or `BACKEND_DIR=…`), then commit the change
+in the backend repository too.
 
 Demo accounts: use the "Demo accounts" list on the sign-in page or the **View as** selector.
 Password for every seeded account: `DemoFounder2026`.
@@ -57,8 +74,9 @@ src/
 ```
 
 Pages are thin Server Components; interactivity lives in client components under
-`components/features`. Business rules never live in components: they are in `services/` and
-orchestrated by thunks in `store/actions/`.
+`components/features`. Business rules never live in components: the Laravel API enforces them
+(`app/Domain` in the backend), `services/` mirror them for instant feedback, and the thunks in
+`store/actions/` call the API (`src/lib/api.ts`) then apply the refreshed state it returns.
 
 ## Component library (`src/components/ui`)
 
@@ -90,4 +108,5 @@ rise, natural ease-out, ~0.45 s); overlays use short pop-in/out; no bounce or ag
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` | metadata base URL |
 | `NEXT_PUBLIC_DEFAULT_LOCALE` | `en` | fallback when Accept-Language is neither en nor fr |
-| `NEXT_PUBLIC_DEMO_MODE` | `true` | show the demo toolbar |
+| `NEXT_PUBLIC_DEMO_MODE` | `true` | show the demo toolbar (must match `DEMO_MODE` in the backend `.env`) |
+| `BACKEND_URL` | `http://127.0.0.1:8000` | Laravel API, used by the Next.js server rewrites |

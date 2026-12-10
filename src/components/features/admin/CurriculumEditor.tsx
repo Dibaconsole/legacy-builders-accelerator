@@ -35,10 +35,9 @@ function SprintForm({ sprint, index }: SprintFormProps) {
   const [outcome, setOutcome] = useState<Localized>(sprint.outcome);
   const [status, setStatus] = useState<TranslationStatus>(sprint.trStatus);
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    dispatch(updateSprintTranslation(index, { title, outcome, trStatus: status }));
-    toast(t.common.saved, { kind: "success" });
+    if (await dispatch(updateSprintTranslation(index, { title, outcome, trStatus: status }))) toast(t.common.saved, { kind: "success" });
   };
 
   return (
@@ -82,10 +81,10 @@ function DeliverableForm({ deliverable, index, dIndex }: DeliverableFormProps) {
   const [instruction, setInstruction] = useState<Localized>(deliverable.instruction);
   const [status, setStatus] = useState<TranslationStatus>(deliverable.trStatus);
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    dispatch(updateDeliverableTranslation(index, dIndex, { title, instruction, trStatus: status }));
-    toast(t.common.saved, { kind: "success" });
+    if (await dispatch(updateDeliverableTranslation(index, dIndex, { title, instruction, trStatus: status })))
+      toast(t.common.saved, { kind: "success" });
   };
 
   return (

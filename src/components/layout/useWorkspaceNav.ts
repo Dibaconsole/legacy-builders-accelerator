@@ -1,5 +1,6 @@
 "use client";
 
+import { env } from "@/config/env";
 import { routes } from "@/config/routes";
 import { useI18n } from "@/hooks/useI18n";
 import { useSession } from "@/hooks/useSession";
@@ -56,9 +57,10 @@ export function useWorkspaceNav(): NavGroup[] {
   if (can("audit:view")) admin.push({ href: routes.adminAudit, label: t.admin.audit });
   if (admin.length) groups.push({ title: t.nav.admin, items: admin });
 
-  groups.push({
-    title: "Demo",
-    items: [{ href: routes.outbox, label: locale === "fr" ? "Boîte d'envoi e-mail (démo)" : "Email outbox (demo)" }],
-  });
+  if (env.demoMode || can("users:manage"))
+    groups.push({
+      title: env.demoMode ? "Demo" : t.nav.admin,
+      items: [{ href: routes.outbox, label: locale === "fr" ? "E-mails envoyés" : "Sent emails" }],
+    });
   return groups;
 }

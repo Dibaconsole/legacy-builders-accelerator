@@ -55,6 +55,8 @@ export const en = {
     "country": "Country",
     "loading": "Loading…",
     "error": "Something went wrong. Please try again.",
+    "networkError": "The server could not be reached. Check your connection and try again.",
+    "forbidden": "You do not have permission to do this.",
     "empty": "Nothing here yet.",
     "toBeConfirmed": "To be confirmed",
     "demoBanner": "Demonstration environment: all people, companies and data shown are fictional.",

@@ -17,10 +17,10 @@ export function EnrollmentOffer() {
   const [program, setProgram] = useState(false);
   const [conduct, setConduct] = useState(false);
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!program || !conduct) return;
-    if (dispatch(enroll())) navigate(routes.dashboard);
+    if (await dispatch(enroll())) navigate(routes.dashboard);
   };
 
   return (

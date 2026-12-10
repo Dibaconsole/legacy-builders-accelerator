@@ -57,6 +57,8 @@ export const fr: Dictionary = {
     "country": "Pays",
     "loading": "Chargement…",
     "error": "Une erreur s'est produite. Veuillez réessayer.",
+    "networkError": "Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.",
+    "forbidden": "Vous n'avez pas l'autorisation d'effectuer cette action.",
     "empty": "Rien pour le moment.",
     "toBeConfirmed": "À confirmer",
     "demoBanner": "Environnement de démonstration : toutes les personnes, entreprises et données affichées sont fictives.",

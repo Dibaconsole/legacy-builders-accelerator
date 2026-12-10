@@ -14,6 +14,7 @@ export const selectMails = (s: RootState) => s.communications.mails;
 export const selectInquiries = (s: RootState) => s.communications.inquiries;
 export const selectAudit = (s: RootState) => s.communications.audit;
 export const selectHydrated = (s: RootState) => s.meta.hydrated;
+export const selectDemoAccounts = (s: RootState) => s.meta.demoAccounts;
 
 export const selectCurrentUser = createSelector([selectUsers, selectCurrentUserId], (users, id) =>
   id ? (users.find((u) => u.id === id) ?? null) : null,

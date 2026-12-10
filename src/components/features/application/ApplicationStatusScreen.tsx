@@ -192,9 +192,9 @@ function ClarificationItem({ appId, clarification }: { appId: string; clarificat
   const { t, date } = useI18n();
   const dispatch = useAppDispatch();
   const [response, setResponse] = useState("");
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (response.trim()) dispatch(answerClarification(appId, clarification.id, response));
+    if (response.trim() && (await dispatch(answerClarification(appId, clarification.id, response)))) setResponse("");
   };
   return (
     <li className="rounded-lg border border-sand-200 p-4">

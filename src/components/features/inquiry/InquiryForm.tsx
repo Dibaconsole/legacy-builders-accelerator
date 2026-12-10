@@ -51,8 +51,8 @@ export function InquiryForm({ type }: InquiryFormProps) {
   const current = useWatch({ control, name: "type" });
   const required = t.apply.fieldErrors.required;
 
-  const onSubmit = handleSubmit((values) => {
-    dispatch(
+  const onSubmit = handleSubmit(async (values) => {
+    const ok = await dispatch(
       submitInquiry({
         type: values.type,
         name: values.name,
@@ -62,6 +62,7 @@ export function InquiryForm({ type }: InquiryFormProps) {
         data: Object.fromEntries(investorFields.map((f) => [f, (values[f] ?? "").trim()])),
       }),
     );
+    if (!ok) return toast(t.common.error, { kind: "error" });
     toast(c.sent, { kind: "success" });
     reset(defaults);
   });

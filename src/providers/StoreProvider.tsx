@@ -1,42 +1,28 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Provider } from "react-redux";
-import { siteConfig } from "@/config/site";
-import { hydrated, isSnapshot, makeStore, snapshotReplaced, toSnapshot, type AppStore } from "@/store/store";
+import { loadState } from "@/store/actions/shared";
+import { makeStore, type AppStore } from "@/store/store";
 
 /**
- * Creates the Redux store once per browser session, restores the persisted demo
- * platform from localStorage, then saves every change (debounced).
+ * Creates the Redux store once per browser session and loads the platform state from the
+ * Laravel API (the session cookie decides who is signed in). Refreshes when the tab regains focus.
  */
 export function StoreProvider({ children }: Readonly<{ children: ReactNode }>) {
   const [store] = useState<AppStore>(() => makeStore());
-  const saveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(siteConfig.storageKey);
-      const data: unknown = raw ? JSON.parse(raw) : null;
-      if (isSnapshot(data)) store.dispatch(snapshotReplaced(data));
-    } catch {
-      // Storage unavailable or corrupted: keep the fresh seed.
-    }
-    store.dispatch(hydrated());
-
-    const unsubscribe = store.subscribe(() => {
-      clearTimeout(saveTimer.current);
-      saveTimer.current = setTimeout(() => {
-        try {
-          window.localStorage.setItem(siteConfig.storageKey, JSON.stringify(toSnapshot(store.getState())));
-        } catch {
-          // Quota exceeded or private mode: persistence is best effort.
-        }
-      }, 300);
-    });
-    return () => {
-      unsubscribe();
-      clearTimeout(saveTimer.current);
+    void store.dispatch(loadState());
+    let last = Date.now();
+    const onVisible = () => {
+      if (document.visibilityState === "visible" && Date.now() - last > 30_000) {
+        last = Date.now();
+        void store.dispatch(loadState());
+      }
     };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
   }, [store]);
 
   return <Provider store={store}>{children}</Provider>;

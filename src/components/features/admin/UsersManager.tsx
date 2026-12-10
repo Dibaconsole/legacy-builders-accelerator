@@ -18,11 +18,10 @@ function GrantRoleForm({ user }: { user: User }) {
   const [role, setRole] = useState("");
   const available = roles.filter((r) => !user.roles.includes(r));
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!role) return;
-    dispatch(grantRole(user.id, role as Role));
-    setRole("");
+    if (await dispatch(grantRole(user.id, role as Role))) setRole("");
   };
 
   return (

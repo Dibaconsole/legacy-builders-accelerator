@@ -23,11 +23,10 @@ export function ClarificationPanel({ app }: { app: Application }) {
   const dispatch = useAppDispatch();
   const [message, setMessage] = useState("");
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!message.trim()) return;
-    dispatch(requestClarification(app.id, message));
-    setMessage("");
+    if (await dispatch(requestClarification(app.id, message))) setMessage("");
   };
 
   return (
@@ -79,10 +78,10 @@ export function InterviewPanel({ app }: { app: Application }) {
   const [error, setError] = useState("");
   const canSchedule = ["UNDER_REVIEW", "DECISION_PENDING", "INTERVIEW"].includes(app.status);
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!when) return setError(t.apply.fieldErrors.required);
-    const ok = dispatch(scheduleInterview(app.id, { when: new Date(when), duration: Number(duration) || 45, url }));
+    const ok = await dispatch(scheduleInterview(app.id, { when: new Date(when), duration: Number(duration) || 45, url }));
     if (!ok) return setError(t.common.error);
     setError("");
     setWhen("");

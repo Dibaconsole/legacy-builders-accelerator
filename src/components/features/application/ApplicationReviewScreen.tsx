@@ -1,5 +1,6 @@
 "use client";
 
+import { ResendVerification } from "@/components/features/auth/ResendVerification";
 import { useEffect } from "react";
 import { Reveal } from "@/components/motion";
 import { Alert, Button, Card, PageHeader, TextLink } from "@/components/ui";
@@ -31,10 +32,9 @@ export function ApplicationReviewScreen() {
 
   const issues = validateApplication(app.responses);
   const verified = user.verified;
-  const outboxLabel = locale === "fr" ? "Boîte d'envoi (démo)" : "Demo outbox";
 
-  const onSubmit = () => {
-    if (dispatch(submitApplication(app.id))) navigate(`${routes.applyStatus}?submitted=1`);
+  const onSubmit = async () => {
+    if (await dispatch(submitApplication(app.id))) navigate(`${routes.applyStatus}?submitted=1`);
   };
 
   return (
@@ -58,10 +58,7 @@ export function ApplicationReviewScreen() {
           ) : (
             !verified && (
               <Alert variant="warn">
-                {t.apply.verifyFirst}{" "}
-                <TextLink href={href(routes.outbox)} className="text-gold-700 underline">
-                  {outboxLabel}
-                </TextLink>
+                {t.apply.verifyFirst} <ResendVerification />
               </Alert>
             )
           )}

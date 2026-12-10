@@ -24,10 +24,14 @@ export function DocumentsSection({ app, readOnly }: DocumentsSectionProps) {
   const [url, setUrl] = useState("");
   const [kindError, setKindError] = useState(false);
 
-  const onSubmit = (e: FormEvent) => {
+  const [busy, setBusy] = useState(false);
+
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!kind) return setKindError(true);
-    const result = dispatch(addDocument({ kind, url, file: file ? { name: file.name, size: file.size } : null }));
+    setBusy(true);
+    const result = await dispatch(addDocument({ kind, url, file }));
+    setBusy(false);
     if (!result.ok) return toast(t.apply.uploadErrors[result.error], { kind: "error" });
     toast(t.common.saved, { kind: "success" });
     setKind("");
@@ -52,7 +56,17 @@ export function DocumentsSection({ app, readOnly }: DocumentsSectionProps) {
               >
                 <div>
                   <p className="font-semibold text-forest-900">{documentKindOptions.find((k) => k.value === doc.kind)?.label[locale]}</p>
-                  <span className="break-all text-charcoal-700">{doc.url ?? `${doc.name} · ${Math.ceil((doc.size ?? 0) / 1024)} KB`}</span>
+                  {doc.url ? (
+                    <a href={doc.url} target="_blank" rel="noopener noreferrer" className="break-all text-forest-700 underline">
+                      {doc.url}
+                    </a>
+                  ) : doc.downloadUrl ? (
+                    <a href={doc.downloadUrl} className="break-all text-forest-700 underline">
+                      {doc.name} · {Math.ceil((doc.size ?? 0) / 1024)} KB
+                    </a>
+                  ) : (
+                    <span className="break-all text-charcoal-700">{`${doc.name} · ${Math.ceil((doc.size ?? 0) / 1024)} KB`}</span>
+                  )}
                 </div>
                 {!readOnly && (
                   <Button variant="danger" onClick={() => dispatch(removeDocument(doc.id))}>
@@ -90,13 +104,10 @@ export function DocumentsSection({ app, readOnly }: DocumentsSectionProps) {
           <Field label={t.apply.orLink} hint="https://…">
             <Input type="url" placeholder="https://" value={url} onChange={(e) => setUrl(e.target.value)} />
           </Field>
-          <p className="text-xs text-charcoal-500 sm:col-span-2">
-            {locale === "fr"
-              ? "Démo : seul le nom du fichier est conservé (aucun envoi)."
-              : "Demo: only the file name is kept, nothing is uploaded."}
-          </p>
           <div className="sm:col-span-2">
-            <Button type="submit">{t.apply.addItem}</Button>
+            <Button type="submit" loading={busy}>
+              {t.apply.addItem}
+            </Button>
           </div>
         </form>
       )}

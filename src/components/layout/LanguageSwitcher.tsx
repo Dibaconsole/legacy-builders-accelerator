@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { SegmentedControl } from "@/components/ui";
 import { useI18n } from "@/hooks/useI18n";
 import { locales, localeLabels } from "@/i18n/config";
-import { profileUpdated } from "@/store/features/usersSlice";
+import { updateProfile } from "@/store/actions/auth.actions";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { selectCurrentUserId } from "@/store/selectors";
 
@@ -39,7 +39,7 @@ function LanguageSwitcherInner() {
         lang: l,
         href: `/${l}${rest ? `/${rest}` : ""}${query ? `?${query}` : ""}`,
       }))}
-      onChange={(l) => userId && dispatch(profileUpdated({ id: userId, locale: l as (typeof locales)[number] }))}
+      onChange={(l) => userId && void dispatch(updateProfile({ locale: l as (typeof locales)[number] }))}
     />
   );
 }

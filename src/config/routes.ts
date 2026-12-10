@@ -16,6 +16,9 @@ export const routes = {
   apply: "/apply",
   signIn: "/signin",
   signUp: "/signup",
+  forgotPassword: "/forgot-password",
+  resetPassword: "/reset-password",
+  verifyEmail: "/verify-email",
   applyForm: (section: string) => `/apply/form/${section}`,
   applyReview: "/apply/review",
   applyStatus: "/apply/status",
@@ -56,4 +59,7 @@ export const publicPaths = [
   "/apply",
   "/signin",
   "/signup",
+  "/forgot-password",
+  "/reset-password",
+  "/verify-email",
 ];

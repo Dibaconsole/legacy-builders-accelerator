@@ -1,5 +1,6 @@
 "use client";
 
+import { ResendVerification } from "@/components/features/auth/ResendVerification";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -106,10 +107,7 @@ export function ApplicationFormScreen({ section }: ApplicationFormScreenProps) {
           )}
           {user && !user.verified && !readOnly && (
             <Alert variant="warn">
-              {t.auth.verifySent}{" "}
-              <TextLink href={href(routes.outbox)} className="text-gold-700 underline">
-                {locale === "fr" ? "Ouvrir la boîte d'envoi (démo)" : "Open demo outbox"}
-              </TextLink>
+              {t.auth.verifySent} <ResendVerification />
             </Alert>
           )}
         </div>
@@ -173,9 +171,11 @@ function SectionForm({ app, def, readOnly, prev, next }: SectionFormProps) {
       if (data[field.name] !== undefined) visible[field.name] = data[field.name];
       if (field.allowUnknown) visible[`${field.name}__na`] = data[`${field.name}__na`];
     }
-    setErrors(dispatch(saveSection(def.key, visible)));
     dirty.current = false;
-    setSave({ kind: "saved", at: new Date().toLocaleTimeString(locale) });
+    void dispatch(saveSection(def.key, visible)).then((found) => {
+      setErrors(found);
+      setSave({ kind: "saved", at: new Date().toLocaleTimeString(locale) });
+    });
   };
 
   // Flush a pending save when leaving the section.

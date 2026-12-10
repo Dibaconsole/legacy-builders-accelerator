@@ -29,7 +29,7 @@ export function ApplyLanding() {
         {t.apply.viewStatus}
       </ButtonLink>
     ) : can("application:own") ? (
-      <Button size="lg" onClick={() => navigate(dispatch(startApplication()))}>
+      <Button size="lg" onClick={async () => navigate(await dispatch(startApplication()))}>
         {app ? t.apply.resume : t.apply.start}
       </Button>
     ) : null
