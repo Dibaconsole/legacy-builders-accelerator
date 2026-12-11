@@ -74,7 +74,7 @@ export function DeliverableCard({ deliverable, submission, status, defaultOpen, 
         <div
           className={cn(
             "rounded-lg border p-4 text-sm",
-            lastFeedback.decision === "APPROVED" ? "border-forest-100 bg-forest-50" : "border-red-200 bg-red-50",
+            lastFeedback.decision === "APPROVED" ? "border-forest-100 bg-forest-50" : "border-[#F1C9CD] bg-err-bg",
           )}
         >
           <p className="font-semibold">

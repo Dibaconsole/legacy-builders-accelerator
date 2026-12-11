@@ -93,7 +93,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className={cn("relative w-full rounded-xl border border-sand-200 bg-white shadow-pop outline-none", widths[size])}
+            className={cn("relative w-full rounded-[18px] border border-sand-200 bg-white shadow-pop outline-none", widths[size])}
           >
             <div className="flex items-start justify-between gap-4 border-b border-sand-200 px-6 py-4">
               <div>

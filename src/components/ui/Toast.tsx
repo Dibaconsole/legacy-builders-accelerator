@@ -23,7 +23,7 @@ const ToastContext = createContext<ToastApi | null>(null);
 const icons: Record<ToastKind, ReactNode> = {
   default: null,
   success: <CheckCircle2 className="h-4 w-4 text-gold-200" />,
-  error: <AlertCircle className="h-4 w-4 text-red-200" />,
+  error: <AlertCircle className="h-4 w-4 text-[#F1C9CD]" />,
   info: <Info className="h-4 w-4 text-gold-200" />,
 };
 
@@ -64,7 +64,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               className={cn(
                 "pointer-events-auto flex max-w-md items-center gap-2.5 rounded-lg bg-forest-900 px-4 py-2.5 text-sm text-white shadow-lg",
-                item.kind === "error" && "bg-red-800",
+                item.kind === "error" && "bg-err",
               )}
             >
               {icons[item.kind]}

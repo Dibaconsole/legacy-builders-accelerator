@@ -9,7 +9,7 @@ import { updateProfile } from "@/store/actions/auth.actions";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { selectCurrentUserId } from "@/store/selectors";
 
-/** EN / FR switch: keeps the current page and stores the preference on the signed-in user. */
+/** EN / FR switch for the dark headers: keeps the current page and stores the preference on the signed-in user. */
 export function LanguageSwitcher() {
   return (
     <Suspense fallback={<div className="h-[30px] w-[78px] rounded-md border border-sand-200 bg-white" />}>
@@ -31,6 +31,7 @@ function LanguageSwitcherInner() {
     <SegmentedControl
       aria-label={t.nav.language}
       size="sm"
+      tone="dark"
       value={locale}
       items={locales.map((l) => ({
         value: l,

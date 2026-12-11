@@ -172,7 +172,7 @@ function StepForm({ step, initial, titles }: StepFormProps) {
                   <div key={area} className="flex flex-wrap items-center justify-between gap-2 border-b border-sand-200 pb-3">
                     <span className="text-sm font-medium">
                       {area}
-                      {missing.includes(`a${i}`) && <span className="ml-2 text-xs text-red-700">{t.apply.fieldErrors.required}</span>}
+                      {missing.includes(`a${i}`) && <span className="ml-2 text-xs text-err">{t.apply.fieldErrors.required}</span>}
                     </span>
                     <RadioGroup
                       legend={area}
@@ -214,7 +214,7 @@ function StepForm({ step, initial, titles }: StepFormProps) {
                   onCheckedChange={(c) => set("ack")(c ? "on" : "")}
                   label={f.markDone}
                 />
-                {err("ack") && <p className="text-xs font-medium text-red-700">{err("ack")}</p>}
+                {err("ack") && <p className="text-xs font-medium text-err">{err("ack")}</p>}
               </>
             )}
 

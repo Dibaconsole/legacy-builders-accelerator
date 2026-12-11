@@ -73,7 +73,7 @@ export function DemoToolbar() {
   const linkCls = "underline decoration-gold-500/60 underline-offset-2 hover:text-forest-900";
 
   return (
-    <div className="bg-gold-100 px-4 py-1.5 text-xs text-gold-700">
+    <div className="bg-forest-50 px-4 py-1.5 text-xs text-forest-600">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-4 gap-y-1">
         <span className="font-medium">{t.common.demoBanner}</span>
         <div className="flex items-center gap-1.5 font-semibold">

@@ -80,7 +80,7 @@ export function UsersManager() {
                     type="button"
                     onClick={() => dispatch(revokeRole(u.id, r))}
                     aria-label={`${t.admin.revoke} ${t.roles[r] ?? r}`}
-                    className="rounded p-0.5 text-red-700 hover:bg-red-50"
+                    className="rounded p-0.5 text-err hover:bg-err-bg"
                   >
                     <X className="h-3 w-3" />
                   </button>

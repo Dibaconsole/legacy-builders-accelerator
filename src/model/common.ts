@@ -23,4 +23,4 @@ export interface LegalSection {
 }
 
 /** Visual tone shared by badges, alerts and indicators. */
-export type Tone = "neutral" | "green" | "gold" | "red" | "blue";
+export type Tone = "neutral" | "green" | "gold" | "red" | "blue" | "warn";

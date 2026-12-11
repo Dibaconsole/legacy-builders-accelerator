@@ -23,6 +23,8 @@ export interface SegmentedControlProps {
   className?: string;
   /** "group" (toggle buttons, aria-pressed) or "tabs" (tablist semantics). */
   semantics?: "group" | "tabs";
+  /** "dark" for blue / navy headers (white sliding thumb). */
+  tone?: "light" | "dark";
 }
 
 /**
@@ -36,8 +38,10 @@ export function SegmentedControl({
   size = "md",
   className,
   semantics = "group",
+  tone = "light",
   ...aria
 }: SegmentedControlProps) {
+  const dark = tone === "dark";
   const layoutId = useId();
   const listRef = useRef<HTMLDivElement>(null);
   const onKeyDown = (e: KeyboardEvent) => {
@@ -52,23 +56,33 @@ export function SegmentedControl({
       ref={listRef}
       role={semantics === "tabs" ? "tablist" : "group"}
       onKeyDown={onKeyDown}
-      className={cn("inline-flex rounded-md border border-sand-200 bg-white p-0.5", className)}
+      className={cn(
+        "inline-flex rounded-full p-[3px]",
+        dark ? "bg-white/10 ring-1 ring-white/20" : "border border-sand-200 bg-white",
+        className,
+      )}
       {...aria}
     >
       {items.map((item) => {
         const active = item.value === value;
         const cls = cn(
-          "relative rounded font-bold tracking-wide transition-colors",
-          size === "sm" ? "px-2.5 py-1 text-xs" : "px-3 py-1.5 text-sm",
-          active ? "text-white" : "text-charcoal-700 hover:bg-forest-50",
+          "relative rounded-full font-bold tracking-wide transition-colors",
+          size === "sm" ? "px-[.7rem] py-[.3rem] text-xs tracking-[.04em]" : "px-3 py-1.5 text-sm",
+          dark
+            ? active
+              ? "text-forest-600"
+              : "text-white/80 hover:text-white"
+            : active
+              ? "text-white"
+              : "text-charcoal-700 hover:bg-forest-50",
         );
         const content = (
           <>
             {active && (
               <motion.span
                 layoutId={layoutId}
-                className="absolute inset-0 rounded bg-forest-800"
-                transition={{ type: "spring", stiffness: 500, damping: 40 }}
+                className={cn("absolute inset-0 rounded-full", dark ? "bg-white" : "bg-forest-800")}
+                transition={{ type: "spring", stiffness: 420, damping: 28 }}
               />
             )}
             <span className="relative">{item.label}</span>

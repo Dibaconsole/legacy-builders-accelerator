@@ -25,7 +25,7 @@ function NavLinks({ groups, isActive, onNavigate }: { groups: NavGroup[]; isActi
     <>
       {groups.map((group) => (
         <nav key={group.title} aria-label={group.title} className="mb-6">
-          <p className="mb-1.5 px-3 text-[11px] font-bold uppercase tracking-[0.14em] text-gold-700">{group.title}</p>
+          <p className="mb-1.5 px-3 text-[11px] font-bold uppercase tracking-[0.14em] text-forest-800">{group.title}</p>
           {group.items.map((item) => {
             const active = isActive(item.href);
             return (
@@ -35,14 +35,14 @@ function NavLinks({ groups, isActive, onNavigate }: { groups: NavGroup[]; isActi
                 onClick={onNavigate}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative block rounded-md px-3 py-2 text-sm transition-colors",
-                  active ? "font-semibold text-forest-800" : "text-charcoal-700 hover:bg-sand-100",
+                  "relative block rounded-lg px-3 py-2 text-sm transition-colors",
+                  active ? "font-semibold text-forest-800" : "text-charcoal-700 hover:bg-white/70",
                 )}
               >
                 {active && (
                   <motion.span
                     layoutId={onNavigate ? "ws-nav-mobile" : "ws-nav-active"}
-                    className="absolute inset-0 rounded-md bg-forest-50"
+                    className="absolute inset-0 rounded-lg bg-white shadow-card ring-1 ring-forest-100"
                     transition={{ type: "spring", stiffness: 500, damping: 40 }}
                   />
                 )}
@@ -97,13 +97,13 @@ export function WorkspaceShell({ children }: Readonly<{ children: ReactNode }>) 
       <div className="flex-none">
         <DemoToolbar />
       </div>
-      <header className="z-30 flex flex-none items-center justify-between gap-3 border-b border-sand-200 bg-white px-4 py-2.5 sm:px-6">
+      <header className="z-30 flex flex-none items-center justify-between gap-3 bg-forest-800 px-3 py-2 text-white shadow-card sm:px-5">
         <Logo href={href(routes.home)} compact />
         <div className="flex items-center gap-2 sm:gap-3">
           <LanguageSwitcher />
           <Link
             href={href(routes.notifications)}
-            className="relative rounded-md p-2 text-charcoal-700 hover:bg-forest-50"
+            className="relative rounded-full p-2 text-white hover:bg-white/15"
             aria-label={`${t.founder.notificationsTitle} (${unread})`}
           >
             <Bell className="h-5 w-5" strokeWidth={1.8} aria-hidden />
@@ -114,21 +114,21 @@ export function WorkspaceShell({ children }: Readonly<{ children: ReactNode }>) 
                   initial={{ scale: 0.6, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   exit={{ scale: 0.6, opacity: 0 }}
-                  className="absolute -right-0.5 -top-0.5 rounded-full bg-gold-500 px-1.5 text-[10px] font-bold text-forest-950"
+                  className="absolute -right-0.5 -top-0.5 rounded-full bg-white px-1.5 text-[10px] font-bold text-forest-800"
                 >
                   {unread}
                 </motion.span>
               )}
             </AnimatePresence>
           </Link>
-          <span className="hidden text-sm text-charcoal-700 lg:inline">
+          <span className="hidden text-sm text-white/90 lg:inline">
             {user.first} {user.last}
           </span>
           <SignOutButton variant="danger" size="sm" compactOnMobile className="px-3 py-2" />
         </div>
       </header>
       <div className="flex min-h-0 flex-1">
-        <aside className="hidden w-60 flex-none flex-col border-r border-sand-200 bg-white md:flex">
+        <aside className="hidden w-60 flex-none flex-col border-r border-sand-200 bg-sand-100 md:flex">
           <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-6">
             <NavLinks groups={groups} isActive={isActive} />
           </div>
@@ -140,7 +140,7 @@ export function WorkspaceShell({ children }: Readonly<{ children: ReactNode }>) 
           </div>
         </aside>
         <main id="main" ref={mainRef} className="min-w-0 flex-1 overflow-y-auto px-4 py-8 sm:px-8">
-          <div className="mb-6 rounded-lg border border-sand-200 bg-white md:hidden">
+          <div className="mb-6 rounded-xl border border-sand-200 bg-white md:hidden">
             <Button
               variant="ghost"
               aria-expanded={menuOpen}

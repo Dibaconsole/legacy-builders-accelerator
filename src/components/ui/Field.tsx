@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 /** Shared look of every text-like control. */
 export const controlClass =
-  "block w-full rounded-md border border-sand-200 bg-white px-3 py-2.5 text-sm text-charcoal-900 transition-colors placeholder:text-charcoal-500/70 focus:border-forest-600 focus:outline-none focus:ring-2 focus:ring-forest-100 disabled:cursor-not-allowed disabled:bg-sand-50 disabled:text-charcoal-500 aria-[invalid=true]:border-red-300 aria-[invalid=true]:focus:ring-red-50";
+  "block w-full rounded-lg border border-sand-200 bg-white px-3 py-2.5 text-sm text-charcoal-900 transition-colors placeholder:text-charcoal-500/70 focus:border-forest-600 focus:outline-none focus:ring-2 focus:ring-forest-100 disabled:cursor-not-allowed disabled:bg-sand-50 disabled:text-charcoal-500 aria-[invalid=true]:border-err/50 aria-[invalid=true]:focus:ring-err-bg";
 
 export interface LabelProps {
   htmlFor?: string;
@@ -39,7 +39,7 @@ export function FieldError({ id, children }: { id?: string; children?: ReactNode
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.15 }}
-          className="mt-1 text-xs font-medium text-red-700"
+          className="mt-1 text-xs font-medium text-err"
         >
           {children}
         </motion.p>

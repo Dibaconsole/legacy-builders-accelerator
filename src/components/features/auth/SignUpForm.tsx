@@ -74,7 +74,7 @@ export function SignUpForm() {
               name="terms"
               render={({ field }) => <Checkbox checked={!!field.value} onCheckedChange={field.onChange} label={t.auth.termsAgree} />}
             />
-            {errors.terms && <p className="mt-1 text-xs font-medium text-red-700">{required}</p>}
+            {errors.terms && <p className="mt-1 text-xs font-medium text-err">{required}</p>}
           </div>
           <Button type="submit" block loading={isSubmitting}>
             {t.auth.createAccount}

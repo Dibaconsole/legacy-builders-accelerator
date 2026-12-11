@@ -4,10 +4,11 @@ import type { Tone } from "@/model/common";
 
 const tones: Record<Tone, string> = {
   neutral: "bg-sand-100 text-charcoal-700",
-  green: "bg-forest-100 text-forest-800",
-  gold: "bg-gold-100 text-gold-700",
-  red: "bg-red-50 text-red-700",
-  blue: "bg-sky-50 text-sky-800",
+  green: "bg-ok-bg text-ok",
+  gold: "bg-forest-50 text-forest-600",
+  red: "bg-err-bg text-err",
+  blue: "bg-forest-100 text-forest-600",
+  warn: "bg-warn-bg text-warn",
 };
 
 export interface BadgeProps {

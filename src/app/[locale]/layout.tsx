@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { env } from "@/config/env";
+import { fontSans, fontSerif } from "@/config/fonts";
 import { siteConfig } from "@/config/site";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -24,14 +25,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-export const viewport: Viewport = { themeColor: "#123527", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#0F6CBD", width: "device-width", initialScale: 1 };
 
 /** Root layout (one per locale): sets <html lang> and mounts client providers. */
 export default async function LocaleLayout({ children, params }: Readonly<{ children: ReactNode; params: Promise<{ locale: string }> }>) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   return (
-    <html lang={locale}>
+    <html lang={locale} className={`${fontSans.variable} ${fontSerif.variable}`}>
       <body className="min-h-screen antialiased">
         <a
           href="#main"

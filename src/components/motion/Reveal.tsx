@@ -10,14 +10,18 @@ interface RevealProps extends DivProps {
   delay?: number;
   /** Animate when scrolled into view instead of on mount. */
   inView?: boolean;
+  /** Entrance style: small rise (default), plain fade, or slight scale-up. */
+  from?: "up" | "fade" | "scale";
 }
 
-/** Fades content in with a small upward movement. */
-export function Reveal({ delay = 0, inView = false, ...props }: RevealProps) {
+const hiddenFrom = { up: { opacity: 0, y: 12 }, fade: { opacity: 0 }, scale: { opacity: 0, scale: 0.97 } } as const;
+
+/** Fades content in (with a small rise or scale by default). */
+export function Reveal({ delay = 0, inView = false, from = "up", ...props }: RevealProps) {
   const trigger = inView ? { whileInView: "visible", viewport: { once: true, margin: "-60px" } } : { animate: "visible" };
   const variants = {
-    hidden: { opacity: 0, y: 12 },
-    visible: { opacity: 1, y: 0, transition: { ...baseTransition, delay } },
+    hidden: hiddenFrom[from],
+    visible: { opacity: 1, y: 0, scale: 1, transition: { ...baseTransition, delay } },
   };
   return <motion.div variants={variants} initial="hidden" {...trigger} {...props} />;
 }

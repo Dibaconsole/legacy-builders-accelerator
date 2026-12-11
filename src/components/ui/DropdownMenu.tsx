@@ -92,7 +92,7 @@ export function DropdownMenu({ trigger, items, placement = "bottom-end", label, 
               );
             const cls = cn(
               "flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm outline-none focus:bg-forest-50 hover:bg-forest-50",
-              item.danger ? "text-red-700" : "text-charcoal-700",
+              item.danger ? "text-err" : "text-charcoal-700",
               item.active && "bg-forest-50 font-semibold text-forest-800",
             );
             return item.href ? (

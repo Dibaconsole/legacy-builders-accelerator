@@ -165,6 +165,45 @@ export const en = {
     "sprintsLead": "Every week ends with documented progress, not just attendance.",
     "drag": "Drag",
     "dragHint": "Drag or swipe to explore the sprints",
+    "titleEm": "Enduring Businesses.",
+    "livePillOpen": "Applications open · {cohort}",
+    "livePillSoon": "Founding cohort · launching in Cameroon",
+    "bento": {
+      "caption": "Building Beyond Ourselves.",
+      "sprintLabel": "Your sprint · Week 3",
+      "sprintTitle": "Problem discovery",
+      "sprintMeter": "2 of 3 deliverables approved",
+      "checklistLabel": "Onboarding",
+      "checklist": [
+        "Verify your email",
+        "Accept the program agreement",
+        "Set your initial goals",
+        "Baseline self-assessment"
+      ],
+      "linkLabel": "Applications",
+      "linkTitle": "Start your application",
+      "linkNote": "Saves automatically · English or French",
+      "mentorLabel": "Mentor feedback",
+      "mentorNote": "Approved with comments · v2",
+      "bilingualLabel": "Language",
+      "bilingualNote": "Switch EN ⇄ FR on any page"
+    },
+    "eyebrows": {
+      "numbers": "At a glance",
+      "serve": "Who it's for",
+      "method": "Our approach",
+      "sprints": "Curriculum",
+      "support": "Support",
+      "faq": "Questions",
+      "cta": "Apply"
+    },
+    "closing": [
+      "Build {p} with purpose,",
+      "grow {p} together,",
+      "leave a {p} legacy."
+    ],
+    "prev": "Previous",
+    "next": "Next",
     "images": {
       "hero": "Four entrepreneurs laying a brick path together at sunset",
       "founders": "Portraits of entrepreneurs in modern African workspaces",

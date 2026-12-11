@@ -7,7 +7,7 @@ export { Calendar, parseISODate, toISODate, type CalendarProps } from "./Calenda
 export { Card, CardTitle, StatCard, type CardProps, type StatCardProps } from "./Card";
 export { Checkbox, type CheckboxProps } from "./Checkbox";
 export { DatePicker, type DatePickerProps } from "./DatePicker";
-export { DragScroller, type DragScrollerProps } from "./DragScroller";
+export { DragScroller, type DragScrollerHandle, type DragScrollerProps } from "./DragScroller";
 export { DropdownMenu, type DropdownMenuProps, type MenuItem } from "./DropdownMenu";
 export { EmptyState } from "./EmptyState";
 export { Field, FieldError, Label, controlClass, type FieldProps } from "./Field";
@@ -16,6 +16,7 @@ export { Input, Textarea, type InputProps, type TextareaProps } from "./Input";
 export { ConfirmDialog, Modal, type ConfirmDialogProps, type ModalProps } from "./Modal";
 export { FloatingPanel, Popover, type PopoverProps } from "./Popover";
 export { BarRow, ProgressBar, type ProgressBarProps } from "./ProgressBar";
+export { ArrowIcon, RollLink, RoundArrow, type RollLinkProps, type RollTone } from "./RollLink";
 export { RadioGroup, type RadioGroupProps, type RadioOption } from "./RadioGroup";
 export { Select, type SelectOption, type SelectProps } from "./Select";
 export { PageSkeleton, Skeleton } from "./Skeleton";

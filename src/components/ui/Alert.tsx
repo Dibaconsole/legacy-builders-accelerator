@@ -4,10 +4,10 @@ import { cn } from "@/lib/utils";
 export type AlertVariant = "info" | "success" | "error" | "warn";
 
 const variants: Record<AlertVariant, string> = {
-  info: "border-sky-200 bg-sky-50 text-sky-900",
-  success: "border-forest-100 bg-forest-50 text-forest-800",
-  error: "border-red-200 bg-red-50 text-red-800",
-  warn: "border-gold-200 bg-gold-100 text-gold-700",
+  info: "border-forest-100 bg-forest-50 text-forest-600",
+  success: "border-[#C7E5C8] bg-ok-bg text-ok",
+  error: "border-[#F1C9CD] bg-err-bg text-err",
+  warn: "border-[#F2E2B3] bg-warn-bg text-warn",
 };
 
 export interface AlertProps {
@@ -22,7 +22,7 @@ export function Alert({ variant = "info", title, children, className }: AlertPro
   return (
     <div
       role={variant === "error" ? "alert" : "status"}
-      className={cn("rounded-lg border px-4 py-3 text-sm", variants[variant], className)}
+      className={cn("rounded-xl border px-4 py-3 text-sm", variants[variant], className)}
     >
       {title && <p className="font-semibold">{title}</p>}
       {children}

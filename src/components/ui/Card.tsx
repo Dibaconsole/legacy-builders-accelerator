@@ -10,7 +10,7 @@ export type CardProps = ComponentProps<"div"> & {
 export function Card({ className, compact, ...props }: CardProps) {
   return (
     <div
-      className={cn("rounded-xl border border-sand-200 bg-white shadow-card", compact ? "p-5" : "p-6", className)}
+      className={cn("rounded-[18px] border border-sand-200 bg-white shadow-card", compact ? "p-5" : "p-6", className)}
       {...props}
     />
   );
@@ -32,7 +32,7 @@ export function StatCard({ label, value, hint, className }: StatCardProps) {
   return (
     <Card compact className={className}>
       <p className="text-xs font-semibold uppercase tracking-wider text-charcoal-500">{label}</p>
-      <div className="mt-2 font-display text-3xl font-semibold text-forest-900">{value}</div>
+      <div className="mt-2 font-display text-3xl font-semibold text-forest-800">{value}</div>
       {hint && <p className="mt-1 text-xs text-charcoal-500">{hint}</p>}
     </Card>
   );

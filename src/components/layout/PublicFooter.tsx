@@ -7,26 +7,26 @@ import { footerColumns } from "@/data/navigation";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
-/** Dark forest footer (Server Component). */
+/** Navy footer (Server Component). */
 export function PublicFooter({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
   const href = (path: string) => `/${locale}${path}`;
   return (
-    <footer className="mt-24 bg-forest-950 text-white/80">
+    <footer className="mt-24 bg-navy-900 text-white/80">
       <Container>
         <div className="grid gap-10 py-14 md:grid-cols-4">
           <div className="md:col-span-2">
-            <div className="inline-block rounded-lg bg-white px-4 py-3">
+            <div className="inline-block rounded-full bg-white px-5 py-2.5">
               <Image src={siteConfig.logo} alt="Legacy Builders" width={170} height={47} />
             </div>
-            <p className="mt-4 font-display text-xl text-gold-200">{t.meta.tagline}</p>
+            <p className="mt-4 font-display text-xl text-sky-accent">{t.meta.tagline}</p>
             <p className="mt-2 max-w-sm text-sm text-white/60">{t.footer.ecosystem}</p>
           </div>
           {footerColumns(t).map((column, i) => (
             <ul key={i} className="space-y-2 text-sm">
               {column.map((item) => (
                 <li key={item.href}>
-                  <Link className="transition-colors hover:text-gold-200" href={href(item.href)}>
+                  <Link className="transition-colors hover:text-sky-accent" href={href(item.href)}>
                     {item.label}
                   </Link>
                 </li>

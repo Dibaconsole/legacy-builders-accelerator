@@ -12,7 +12,7 @@ export function SprintsLocked() {
       <PageHeader title={t.sprint.allSprints} />
       <Alert>
         {t.sprint.locked}{" "}
-        <TextLink href={href(routes.dashboard)} className="text-sky-900 underline">
+        <TextLink href={href(routes.dashboard)} className="text-forest-600 underline">
           {t.sprint.lockedCta}
         </TextLink>
       </Alert>

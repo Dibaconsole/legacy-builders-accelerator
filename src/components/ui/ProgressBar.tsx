@@ -23,7 +23,7 @@ export function ProgressBar({ value, label, size = "md", className }: ProgressBa
       className={cn("overflow-hidden rounded-full bg-sand-100", size === "sm" ? "h-1.5" : "h-2", className)}
     >
       <motion.div
-        className="h-full rounded-full bg-forest-700"
+        className="h-full rounded-full bg-forest-800"
         initial={{ width: 0 }}
         animate={{ width: `${pct}%` }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}

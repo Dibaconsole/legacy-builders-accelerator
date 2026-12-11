@@ -241,7 +241,7 @@ function SprintOverview({ enrollment, cohortStart }: { enrollment: Enrollment; c
         </StaggerItem>
       </Stagger>
       {revisions.length > 0 && (
-        <Card className="mt-6 border-red-200">
+        <Card className="mt-6 border-[#F1C9CD]">
           <h2 className="text-lg font-semibold text-forest-900">{s.needsRevision}</h2>
           <ul className="mt-3 space-y-2 text-sm">
             {revisions.map(({ d, week: w }) => (

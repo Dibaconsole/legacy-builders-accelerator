@@ -110,7 +110,7 @@ export function InquiryForm({ type }: InquiryFormProps) {
             <Checkbox checked={!!field.value} onCheckedChange={(v) => field.onChange(v)} label={c.consent} aria-invalid={!!errors.consent} />
           )}
         />
-        {errors.consent && <p className="mt-1 text-xs font-medium text-red-700">{required}</p>}
+        {errors.consent && <p className="mt-1 text-xs font-medium text-err">{required}</p>}
       </div>
       <div className="sm:col-span-2">
         <Button type="submit" loading={isSubmitting}>

@@ -167,6 +167,45 @@ export const fr: Dictionary = {
     "sprintsLead": "Chaque semaine se conclut par des progrès documentés, pas seulement par la présence.",
     "drag": "Glisser",
     "dragHint": "Faites glisser pour découvrir les sprints",
+    "titleEm": "entreprises africaines durables.",
+    "livePillOpen": "Candidatures ouvertes · {cohort}",
+    "livePillSoon": "Cohorte fondatrice · lancement au Cameroun",
+    "bento": {
+      "caption": "Bâtir au-delà de nous-mêmes.",
+      "sprintLabel": "Votre sprint · Semaine 3",
+      "sprintTitle": "Découverte du problème",
+      "sprintMeter": "2 livrables sur 3 validés",
+      "checklistLabel": "Intégration",
+      "checklist": [
+        "Vérifier votre e-mail",
+        "Accepter la convention",
+        "Définir vos objectifs",
+        "Auto-évaluation initiale"
+      ],
+      "linkLabel": "Candidatures",
+      "linkTitle": "Commencer votre candidature",
+      "linkNote": "Enregistrement automatique · anglais ou français",
+      "mentorLabel": "Retour du mentor",
+      "mentorNote": "Validé avec commentaires · v2",
+      "bilingualLabel": "Langue",
+      "bilingualNote": "Passez de EN à FR sur chaque page"
+    },
+    "eyebrows": {
+      "numbers": "En bref",
+      "serve": "Pour qui",
+      "method": "Notre approche",
+      "sprints": "Cursus",
+      "support": "Accompagnement",
+      "faq": "Questions",
+      "cta": "Postuler"
+    },
+    "closing": [
+      "Bâtir {p} avec intention,",
+      "grandir {p} ensemble,",
+      "laisser un {p} héritage."
+    ],
+    "prev": "Précédent",
+    "next": "Suivant",
     "images": {
       "hero": "Quatre entrepreneurs posant ensemble un chemin de briques au coucher du soleil",
       "founders": "Portraits d'entrepreneurs dans des espaces de travail africains modernes",
